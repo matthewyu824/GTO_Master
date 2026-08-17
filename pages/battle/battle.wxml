@@ -1,0 +1,445 @@
+<view class="battle-page battle-workspace">
+  <view class="battle-header">
+    <view class="battle-heading">
+      <view class="eyebrow">LIVE TABLE</view>
+      <view class="battle-title">实战牌局</view>
+      <view class="battle-subtitle">6 人桌 · 点玩家查看画像</view>
+    </view>
+    <button class="change-table-button" bindtap="changeLineup">
+      <text class="change-table-icon">↻</text>
+      <text>换桌</text>
+    </button>
+  </view>
+
+  <view class="session-strip">
+    <view class="session-item"><text>HAND</text><text>#{{handNumber}}</text></view>
+    <view class="session-divider"></view>
+    <view class="session-item session-item-center"><text>STREET</text><text>{{streetLabel}}</text></view>
+    <view class="session-divider"></view>
+    <view class="session-item session-item-center"><text>STACK</text><term-text class="session-value" term-class="session-value" text="{{heroStack}}BB" bind:termhelp="showTermTip"></term-text></view>
+    <view class="session-divider"></view>
+    <view class="session-item session-item-right"><text>SESSION</text><term-text class="session-value" term-class="session-value" text="{{battleStats.netBb > 0 ? '+' : ''}}{{battleStats.netBb}}BB" bind:termhelp="showTermTip"></term-text></view>
+  </view>
+
+  <view class="table-card">
+    <view class="table-toolbar">
+      <view class="phase-pill {{phase}}"><view class="phase-dot"></view><text>{{phaseLabel}}</text></view>
+      <button class="manual-button" bindtap="openManual"><text class="manual-icon">⌕</text><text>本手手册</text></button>
+    </view>
+
+    <view class="poker-table">
+      <view class="felt-ring"></view>
+      <view class="felt-brand"><term-text text="GTO" bind:termhelp="showTermTip"></term-text></view>
+
+      <view class="table-center">
+        <view class="community-cards">
+          <view class="community-card {{item.colorClass}}" wx:for="{{boardCards}}" wx:key="key"><text>{{item.rank}}</text><text>{{item.suit}}</text></view>
+          <view class="community-placeholder" wx:for="{{boardPlaceholders}}" wx:key="*this"></view>
+        </view>
+        <view class="pot-panel">
+          <term-text class="pot-caption" term-class="pot-caption" text="POT" bind:termhelp="showTermTip"></term-text>
+          <term-text class="pot-value" term-class="pot-value" text="{{pot}} BB" bind:termhelp="showTermTip"></term-text>
+          <term-text wx:if="{{currentBet > 0}}" class="bet-label" term-class="bet-label" text="当前 {{currentBet}}BB" bind:termhelp="showTermTip"></term-text>
+        </view>
+      </view>
+
+      <view
+        class="player-seat {{item.slotClass}} {{item.isHero ? 'hero-seat' : ''}} {{item.folded ? 'folded-seat' : ''}} {{item.isActor ? 'actor-seat' : ''}} {{item.isWinner ? 'winner-seat' : ''}}"
+        wx:for="{{players}}"
+        wx:key="id"
+        data-player-id="{{item.id}}"
+        hover-class="seat-pressed"
+        bindtap="showProfile"
+      >
+        <view wx:if="{{item.position === 'BTN'}}" class="dealer-button">D</view>
+        <view wx:if="{{item.actionLabel && phase !== 'complete'}}" class="action-bubble {{item.actionTone}}"><term-text text="{{item.actionLabel}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="opponent-hole-cards" wx:if="{{!item.isHero}}">
+          <view class="tiny-card {{card.hidden ? 'card-back' : card.colorClass}}" wx:for="{{item.cards}}" wx:key="key" wx:for-item="card">
+            <block wx:if="{{!card.hidden}}"><text>{{card.rank}}</text><text>{{card.suit}}</text></block>
+          </view>
+        </view>
+        <view class="avatar" style="background:{{item.profileColor}};">{{item.avatar}}</view>
+        <view class="player-copy">
+          <view class="player-name-row">
+            <text class="player-name">{{item.name}}</text>
+            <term-text wx:if="{{item.profileCode}}" class="profile-code" term-class="profile-code" style="color:{{item.profileColor}};" text="{{item.profileCode}}" bind:termhelp="showTermTip"></term-text>
+          </view>
+          <view class="player-detail"><term-text class="player-position" term-class="player-position" text="{{item.position}}" bind:termhelp="showTermTip"></term-text><term-text class="player-stack" term-class="player-stack" text="{{item.stackLabel}}BB" bind:termhelp="showTermTip"></term-text></view>
+        </view>
+      </view>
+
+      <view class="hero-cards">
+        <view class="hero-card {{item.colorClass}}" wx:for="{{heroCards}}" wx:key="key"><text>{{item.rank}}</text><text>{{item.suit}}</text></view>
+      </view>
+    </view>
+
+    <view class="table-footer">
+      <view>
+        <view class="context-hand"><term-text text="{{heroPosition}} · {{heroStack}}BB" bind:termhelp="showTermTip"></term-text></view>
+        <view class="context-situation">{{streetLabel}} · {{phaseLabel}}</view>
+      </view>
+      <view class="table-hint"><view></view><text>{{phase === 'hero' ? '请在下方行动' : (phase === 'complete' ? '学习模式 · 已亮出全部底牌' : '牌局推进中')}}</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{phase === 'hero'}}" class="decision-card compact-decision card">
+    <view class="decision-head">
+      <view>
+        <view class="decision-kicker">ACTION ON YOU</view>
+        <view class="decision-title">{{streetLabel}} · 轮到你</view>
+      </view>
+      <view class="decision-head-tools">
+        <button class="decision-manual-mini" bindtap="openManual">⌕ 手册</button>
+        <view class="decision-pot"><text>底池</text><term-text class="decision-pot-value" term-class="decision-pot-value" text="{{pot}}BB" bind:termhelp="showTermTip"></term-text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{lastDecision}}" class="inline-feedback {{lastDecision.tone}}" bindtap="openDecisionFeedback">
+      <text>{{lastDecision.symbol}}</text><view class="inline-feedback-copy"><term-text text="{{lastDecision.title}} · {{lastDecision.actionLabel}}" bind:termhelp="showTermTip"></term-text></view><text class="inline-feedback-link">复盘 ›</text>
+    </view>
+
+    <view class="decision-control-row">
+      <view class="battle-action-grid">
+        <button
+          class="battle-action-button {{item.tone}}"
+          wx:for="{{passiveActions}}"
+          wx:key="id"
+          data-action-id="{{item.id}}"
+          bindtap="chooseAction"
+        ><term-text text="{{item.label}}" bind:termhelp="showTermTip"></term-text></button>
+      </view>
+
+      <view wx:if="{{bettingBounds}}" class="bet-size-picker">
+        <view class="bet-size-head">
+          <view class="bet-size-title"><term-text text="{{bettingBounds.contextLabel}}尺度 · {{bettingBounds.minimum}}–{{bettingBounds.maximum}}BB" bind:termhelp="showTermTip"></term-text></view>
+          <button class="custom-toggle" bindtap="toggleCustomBet">自定义</button>
+        </view>
+        <scroll-view class="bet-size-scroll" scroll-x="true" show-scrollbar="false">
+          <view class="bet-size-row">
+            <button
+              class="bet-size-chip"
+              wx:for="{{betActions}}"
+              wx:key="id"
+              data-action-id="{{item.id}}"
+              bindtap="chooseAction"
+            ><term-text class="bet-size-label" term-class="bet-size-label" text="{{item.label}}" bind:termhelp="showTermTip"></term-text><term-text class="bet-size-hint" term-class="bet-size-hint" text="{{item.sizeHint}}" bind:termhelp="showTermTip"></term-text></button>
+            <button wx:if="{{allInAction}}" class="bet-size-chip allin-chip" data-action-id="{{allInAction.id}}" bindtap="chooseAction">
+              <term-text class="bet-size-label" term-class="bet-size-label" text="{{allInAction.label}}" bind:termhelp="showTermTip"></term-text><term-text class="bet-size-hint" term-class="bet-size-hint" text="{{allInAction.sizeHint}}" bind:termhelp="showTermTip"></term-text>
+            </button>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{phase === 'opponents'}}" class="waiting-card compact-waiting card">
+    <view class="waiting-visual"><view class="waiting-dots"><text></text><text></text><text></text></view></view>
+    <view class="waiting-content">
+      <view class="waiting-title">{{phaseLabel}}</view>
+      <view wx:if="{{lastDecision}}" class="waiting-copy"><term-text text="{{lastDecision.symbol}} {{lastDecision.title}} · {{lastDecision.actionLabel}}" bind:termhelp="showTermTip"></term-text></view>
+      <view wx:else class="waiting-copy">对手正按牌力与画像行动</view>
+    </view>
+    <view class="waiting-actions">
+      <button wx:if="{{lastDecision}}" class="waiting-feedback" bindtap="openDecisionFeedback">决策反馈</button>
+      <button class="waiting-manual" bindtap="openManual">⌕ 手册</button>
+    </view>
+  </view>
+
+  <view wx:if="{{phase === 'complete'}}" class="hand-result compact-result card">
+    <view class="result-summary">
+      <view><view class="result-ribbon">HAND COMPLETE</view><view class="hand-result-title">{{handResult.title}}</view></view>
+      <view class="hero-delta {{heroDelta > 0 ? 'positive' : (heroDelta < 0 ? 'negative' : '')}}"><text>本手</text><term-text text="{{heroDelta > 0 ? '+' : ''}}{{heroDelta}}BB" bind:termhelp="showTermTip"></term-text></view>
+    </view>
+    <view class="hand-result-copy"><term-text text="{{handResult.copy}}" bind:termhelp="showTermTip"></term-text></view>
+    <view wx:if="{{handReview}}" class="result-review-preview {{handReview.tone}}" bindtap="openHandReview">
+      <view class="result-review-score"><text>{{handReview.score}}</text><text>策略分</text></view>
+      <view class="result-review-copy"><view>{{handReview.grade}} · {{handReview.decisionCount}} 次决策</view><text>{{handReview.wrongCount ? handReview.wrongCount + ' 次建议重点复盘' : '没有明显偏离当前建议'}}</text></view>
+      <view class="result-review-arrow">›</view>
+    </view>
+    <view class="result-actions">
+      <button class="secondary-button" bindtap="openHandReview">本手点评</button>
+      <button class="primary-button" bindtap="startNewHand">下一手</button>
+    </view>
+  </view>
+
+  <view wx:if="{{actionLog.length}}" class="action-log compact-log card">
+    <view class="action-log-head"><view class="action-log-title">轨迹</view><view class="action-log-count">{{actionLog.length}}</view></view>
+    <scroll-view class="action-log-scroll" scroll-x="true" scroll-with-animation="true" show-scrollbar="false">
+      <view class="action-log-row">
+        <block wx:for="{{actionLog}}" wx:key="id">
+          <view class="street-log" wx:if="{{item.isStreet}}"><term-text text="{{item.streetLabel}}" bind:termhelp="showTermTip"></term-text></view>
+          <view class="log-item" wx:else>
+            <term-text class="log-position" term-class="log-position" text="{{item.position}}" bind:termhelp="showTermTip"></term-text><text class="log-player">{{item.playerName}}</text><term-text class="log-action {{item.tone}}" term-class="log-action {{item.tone}}" text="{{item.label}}" bind:termhelp="showTermTip"></term-text>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<view wx:if="{{customBetVisible && bettingBounds}}" class="overlay-mask custom-bet-mask" catchtap="toggleCustomBet">
+  <view class="custom-bet-sheet safe-bottom" catchtap="noop">
+    <view class="sheet-handle"></view>
+    <view class="custom-sheet-head">
+      <view><view class="manual-eyebrow">CUSTOM SIZE</view><view class="custom-sheet-title"><term-text text="自定义下注尺度" bind:termhelp="showTermTip"></term-text></view></view>
+      <button class="close-circle" bindtap="toggleCustomBet">×</button>
+    </view>
+    <view class="custom-bet-value"><term-text class="custom-value-main" term-class="custom-value-main" text="{{customBetLabel}}" bind:termhelp="showTermTip"></term-text><term-text class="custom-value-note" term-class="custom-value-note" text="步进 0.1BB" bind:termhelp="showTermTip"></term-text></view>
+    <slider
+      class="custom-slider"
+      min="{{bettingBounds.minimum}}"
+      max="{{bettingBounds.maximum}}"
+      step="0.1"
+      value="{{customBetValue}}"
+      activeColor="#176B56"
+      backgroundColor="#D9DED8"
+      block-color="#176B56"
+      block-size="22"
+      bindchanging="changeCustomBet"
+      bindchange="changeCustomBet"
+    />
+    <view class="custom-range"><term-text text="{{bettingBounds.minimum}}BB" bind:termhelp="showTermTip"></term-text><term-text text="{{bettingBounds.maximum}}BB" bind:termhelp="showTermTip"></term-text></view>
+    <button class="confirm-custom-button" bindtap="confirmCustomBet">确认 <term-text text="{{customBetLabel}}" bind:termhelp="showTermTip"></term-text></button>
+  </view>
+</view>
+
+<view wx:if="{{feedbackVisible && lastDecision}}" class="overlay-mask feedback-mask" catchtap="closeDecisionFeedback">
+  <view class="feedback-sheet safe-bottom" catchtap="noop">
+    <view class="sheet-handle"></view>
+    <view class="feedback-sheet-head">
+      <view>
+        <view class="manual-eyebrow">DECISION REVIEW</view>
+        <view class="feedback-sheet-title">这次行动解决了什么？</view>
+      </view>
+      <button class="close-circle" bindtap="closeDecisionFeedback">×</button>
+    </view>
+
+    <view class="feedback-verdict {{lastDecision.tone}}">
+      <view class="feedback-verdict-symbol">{{lastDecision.symbol}}</view>
+      <view class="feedback-verdict-copy">
+        <view><term-text text="{{lastDecision.title}} · {{lastDecision.actionLabel}}" bind:termhelp="showTermTip"></term-text></view>
+        <term-text text="{{lastDecision.verdict}} · {{lastDecision.baselineBadge}}" bind:termhelp="showTermTip"></term-text>
+      </view>
+    </view>
+
+    <view class="feedback-source"><term-text text="{{lastDecision.sourceCopy}}" bind:termhelp="showTermTip"></term-text></view>
+    <view wx:if="{{lastDecision.recommendedAction}}" class="feedback-advice-strip">
+      <view><text>当时建议</text><term-text text="{{lastDecision.recommendedAction}}" bind:termhelp="showTermTip"></term-text></view>
+      <view wx:if="{{lastDecision.equityPct !== null}}"><term-text text="估计权益" bind:termhelp="showTermTip"></term-text><text>{{lastDecision.equityPct}}%</text></view>
+      <view wx:if="{{lastDecision.requiredEquity}}"><term-text text="跟注门槛" bind:termhelp="showTermTip"></term-text><text>{{lastDecision.requiredEquity}}%</text></view>
+      <view wx:if="{{lastDecision.bluffRange}}"><term-text text="诈唬区间" bind:termhelp="showTermTip"></term-text><text>{{lastDecision.bluffRange}}</text></view>
+    </view>
+    <view class="feedback-learning-grid">
+      <view class="feedback-learning-card solves"><text>解决了什么</text><view><term-text text="{{lastDecision.solves}}" bind:termhelp="showTermTip"></term-text></view></view>
+      <view class="feedback-learning-card risk"><text>主要风险</text><view><term-text text="{{lastDecision.risk}}" bind:termhelp="showTermTip"></term-text></view></view>
+      <view class="feedback-learning-card alternative"><text>替代方案</text><view><term-text text="{{lastDecision.alternative}}" bind:termhelp="showTermTip"></term-text></view></view>
+    </view>
+    <view class="feedback-next-plan"><text>下一步计划</text><view><term-text text="{{lastDecision.nextPlan}}" bind:termhelp="showTermTip"></term-text></view></view>
+    <button class="primary-button feedback-continue" bindtap="closeDecisionFeedback">{{phase === 'complete' ? '查看本手结果' : '理解了，继续牌局'}}</button>
+  </view>
+</view>
+
+<view wx:if="{{manualVisible && manualGuide}}" class="overlay-mask" catchtap="closeManual">
+  <view class="manual-sheet safe-bottom" catchtap="noop">
+    <view class="sheet-handle"></view>
+    <view class="manual-head">
+      <view><view class="manual-eyebrow">DECISION COACH</view><view class="manual-title"><term-text text="{{manualGuide.nodeSummary.title}}" bind:termhelp="showTermTip"></term-text></view></view>
+      <button class="close-circle" bindtap="closeManual">×</button>
+    </view>
+
+    <view class="coach-node-card">
+      <view class="coach-node-eyebrow"><term-text text="{{manualGuide.nodeSummary.eyebrow}}" bind:termhelp="showTermTip"></term-text></view>
+      <view class="coach-node-action"><term-text text="{{manualGuide.nodeSummary.actionLine}}" bind:termhelp="showTermTip"></term-text></view>
+      <view class="coach-node-detail"><term-text text="{{manualGuide.nodeSummary.boardLine}}" bind:termhelp="showTermTip"></term-text><term-text text="{{manualGuide.nodeSummary.handLine}}" bind:termhelp="showTermTip"></term-text></view>
+    </view>
+
+    <view class="coach-level-nav">
+      <button class="coach-level-button {{manualLevel === 1 ? 'active' : ''}}" data-level="1" bindtap="setManualLevel"><text>1</text><view>自己先想</view></button>
+      <view class="coach-level-line {{manualLevel >= 2 ? 'active' : ''}}"></view>
+      <button class="coach-level-button {{manualLevel === 2 ? 'active' : ''}}" data-level="2" bindtap="setManualLevel"><text>2</text><view>节点分析</view></button>
+      <view class="coach-level-line {{manualLevel >= 3 ? 'active' : ''}}"></view>
+      <button class="coach-level-button {{manualLevel === 3 ? 'active' : ''}}" data-level="3" bindtap="setManualLevel"><text>3</text><view>策略计划</view></button>
+    </view>
+
+    <view wx:if="{{manualGuide.learningInsight}}" class="learning-insight {{manualGuide.learningInsight.tone}}">
+      <view><term-text text="{{manualGuide.learningInsight.title}}" bind:termhelp="showTermTip"></term-text></view><term-text text="{{manualGuide.learningInsight.copy}}" bind:termhelp="showTermTip"></term-text>
+    </view>
+
+    <view wx:if="{{manualLevel === 1}}" class="coach-stage coach-stage-one">
+      <view class="coach-stage-kicker">LEVEL 1 · 只给问题</view>
+      <view class="coach-stage-title"><term-text text="{{manualGuide.prompt.title}}" bind:termhelp="showTermTip"></term-text></view>
+      <view class="coach-stage-lead"><term-text text="{{manualGuide.prompt.lead}}" bind:termhelp="showTermTip"></term-text></view>
+      <view class="coach-question" wx:for="{{manualGuide.prompt.questions}}" wx:key="*this">
+        <text>{{index + 1}}</text><view><term-text text="{{item}}" bind:termhelp="showTermTip"></term-text></view>
+      </view>
+      <button class="coach-reveal-button" bindtap="revealNextManualLevel">我已经想过了，展开节点分析 →</button>
+    </view>
+
+    <view wx:if="{{manualLevel === 2}}" class="coach-stage coach-stage-two">
+      <view class="coach-stage-kicker">LEVEL 2 · 事实与数学</view>
+      <view class="coach-stage-title">把感觉转换成可检查的事实</view>
+      <view class="analysis-fact {{item.tone}}" wx:for="{{manualGuide.analysisFacts}}" wx:key="id">
+        <view class="analysis-fact-head"><term-text text="{{item.label}}" bind:termhelp="showTermTip"></term-text><term-text text="{{item.value}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="analysis-fact-note"><term-text text="{{item.note}}" bind:termhelp="showTermTip"></term-text></view>
+      </view>
+      <view class="coach-risk-box">
+        <view>当前最容易忽略</view>
+        <view wx:for="{{manualGuide.risks}}" wx:key="*this"><text>!</text><term-text text="{{item}}" bind:termhelp="showTermTip"></term-text></view>
+      </view>
+      <button class="coach-reveal-button" bindtap="revealNextManualLevel">完成分析，查看策略与下一街计划 →</button>
+    </view>
+
+    <view wx:if="{{manualLevel === 3}}" class="coach-stage coach-stage-three">
+      <view class="coach-stage-kicker">LEVEL 3 · 倾向与计划</view>
+
+      <view wx:if="{{manualGuide.decisionSupport}}" class="advisor-card {{manualGuide.decisionSupport.mode}}">
+        <view class="advisor-head"><term-text text="{{manualGuide.decisionSupport.badge}}" bind:termhelp="showTermTip"></term-text><term-text text="{{manualGuide.decisionSupport.confidence}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="advisor-title"><term-text text="{{manualGuide.decisionSupport.title}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="advisor-actions">
+          <view class="primary"><text>首选</text><view><term-text text="{{manualGuide.decisionSupport.primaryLabel}}" bind:termhelp="showTermTip"></term-text></view></view>
+          <view><text>可选</text><view><term-text text="{{manualGuide.decisionSupport.secondaryLabel}}" bind:termhelp="showTermTip"></term-text></view></view>
+          <view class="avoid"><text>谨慎</text><view><term-text text="{{manualGuide.decisionSupport.avoidLabel}}" bind:termhelp="showTermTip"></term-text></view></view>
+        </view>
+        <view class="advisor-summary"><term-text text="{{manualGuide.decisionSupport.summary}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="advisor-reason" wx:for="{{manualGuide.decisionSupport.reasons}}" wx:key="*this"><text>•</text><term-text text="{{item}}" bind:termhelp="showTermTip"></term-text></view>
+
+        <view class="equity-panel">
+          <view class="equity-panel-head"><term-text text="RANGE EQUITY" bind:termhelp="showTermTip"></term-text><term-text text="{{manualGuide.decisionSupport.equity.confidence}}置信度" bind:termhelp="showTermTip"></term-text></view>
+          <view class="equity-main">
+            <view><text>{{manualGuide.decisionSupport.equity.equityPct}}%</text><term-text text="估计底池权益" bind:termhelp="showTermTip"></term-text></view>
+            <view wx:if="{{manualGuide.decisionSupport.requiredEquity}}"><text>{{manualGuide.decisionSupport.requiredEquity}}%</text><term-text text="直接跟注门槛" bind:termhelp="showTermTip"></term-text></view>
+            <view wx:if="{{manualGuide.decisionSupport.requiredEquity}}" class="{{manualGuide.decisionSupport.equity.marginPct >= 0 ? 'positive' : 'negative'}}"><text>{{manualGuide.decisionSupport.equity.marginPct > 0 ? '+' : ''}}{{manualGuide.decisionSupport.equity.marginPct}}%</text><term-text text="权益余量" bind:termhelp="showTermTip"></term-text></view>
+          </view>
+          <view class="equity-range"><term-text text="合理波动区间 {{manualGuide.decisionSupport.equity.lowPct}}%–{{manualGuide.decisionSupport.equity.highPct}}% · {{manualGuide.decisionSupport.equity.sampleCount}} 次本地抽样" bind:termhelp="showTermTip"></term-text></view>
+          <view class="equity-source"><term-text text="{{manualGuide.decisionSupport.equity.rangeLabel}}；不读取AI真实底牌。" bind:termhelp="showTermTip"></term-text></view>
+        </view>
+
+        <view wx:if="{{manualGuide.decisionSupport.bluff.available}}" class="bluff-panel">
+          <view class="bluff-panel-head"><term-text text="BLUFF ESTIMATE" bind:termhelp="showTermTip"></term-text><term-text text="{{manualGuide.decisionSupport.bluff.confidence}}置信度" bind:termhelp="showTermTip"></term-text></view>
+          <view class="bluff-main"><text>{{manualGuide.decisionSupport.bluff.lowPct}}%–{{manualGuide.decisionSupport.bluff.highPct}}%</text><view><term-text text="{{manualGuide.decisionSupport.bluff.kindLabel}}" bind:termhelp="showTermTip"></term-text></view></view>
+          <view class="bluff-context"><term-text text="{{manualGuide.decisionSupport.bluff.aggressorPosition}} {{manualGuide.decisionSupport.bluff.aggressorName}} · {{manualGuide.decisionSupport.bluff.profileCode}} · {{manualGuide.decisionSupport.bluff.actionLabel}}" bind:termhelp="showTermTip"></term-text></view>
+          <view class="bluff-interpretation"><term-text text="{{manualGuide.decisionSupport.bluff.interpretation}}" bind:termhelp="showTermTip"></term-text></view>
+          <view class="bluff-source"><term-text text="{{manualGuide.decisionSupport.bluff.sourceNote}}" bind:termhelp="showTermTip"></term-text></view>
+        </view>
+        <view class="advisor-source"><term-text text="{{manualGuide.decisionSupport.sourceNote}}" bind:termhelp="showTermTip"></term-text></view>
+      </view>
+
+      <view class="baseline-card {{manualGuide.baseline.kind}}">
+        <view class="baseline-head"><term-text text="{{manualGuide.baseline.badge}}" bind:termhelp="showTermTip"></term-text><term-text text="{{manualGuide.baseline.confidence}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="baseline-title"><term-text text="{{manualGuide.baseline.title}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="baseline-summary"><term-text text="{{manualGuide.baseline.summary}}" bind:termhelp="showTermTip"></term-text></view>
+        <view wx:if="{{manualGuide.baseline.frequencyRows}}" class="baseline-frequencies">
+          <view class="exact-row" wx:for="{{manualGuide.baseline.frequencyRows}}" wx:key="id">
+            <view style="background:{{item.color}};"></view><term-text text="{{item.label}}" bind:termhelp="showTermTip"></term-text><text>{{item.frequency}}%</text>
+          </view>
+        </view>
+        <view class="baseline-reason" wx:for="{{manualGuide.baseline.reasons}}" wx:key="*this"><text>•</text><term-text text="{{item}}" bind:termhelp="showTermTip"></term-text></view>
+        <button wx:if="{{manualGuide.exactStrategy}}" class="exact-button" bindtap="openExactStrategy">打开完整矩阵与来源 →</button>
+      </view>
+
+      <view class="adjustment-card {{manualGuide.opponentAdjustment.available ? 'available' : ''}}">
+        <view class="adjustment-badge"><term-text text="{{manualGuide.opponentAdjustment.badge}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="adjustment-title"><term-text text="{{manualGuide.opponentAdjustment.title}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="adjustment-summary"><term-text text="{{manualGuide.opponentAdjustment.summary}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="adjustment-warning"><term-text text="{{manualGuide.opponentAdjustment.warning}}" bind:termhelp="showTermTip"></term-text></view>
+      </view>
+
+      <view class="street-plan-card">
+        <view class="street-plan-kicker">NEXT STREET PLAN</view>
+        <view class="street-plan-title"><term-text text="{{manualGuide.nextStreetPlan.title}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="street-plan-row" wx:for="{{manualGuide.nextStreetPlan.branches}}" wx:key="when">
+          <term-text text="{{item.when}}" bind:termhelp="showTermTip"></term-text><view><term-text text="{{item.plan}}" bind:termhelp="showTermTip"></term-text></view>
+        </view>
+      </view>
+
+      <view class="knowledge-heading">关联知识 · 用于进一步复习</view>
+      <view class="knowledge-card coach-knowledge-card" wx:for="{{manualGuide.cards}}" wx:key="id">
+        <view class="knowledge-category"><term-text text="{{item.category}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="knowledge-title"><term-text text="{{item.title}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="knowledge-summary"><term-text text="{{item.summary}}" bind:termhelp="showTermTip"></term-text></view>
+      </view>
+    </view>
+    <view class="manual-disclaimer"><term-text text="{{manualGuide.disclaimer}}" bind:termhelp="showTermTip"></term-text></view>
+  </view>
+</view>
+
+<view wx:if="{{handReviewVisible && handReview}}" class="overlay-mask hand-review-mask" catchtap="closeHandReview">
+  <view class="hand-review-sheet safe-bottom" catchtap="noop">
+    <view class="sheet-handle"></view>
+    <view class="feedback-sheet-head">
+      <view><view class="manual-eyebrow">HAND REVIEW</view><view class="feedback-sheet-title">本手策略点评</view></view>
+      <button class="close-circle" bindtap="closeHandReview">×</button>
+    </view>
+
+    <view class="hand-grade-card {{handReview.tone}}">
+      <view class="hand-grade-score"><text>{{handReview.score}}</text><text>策略分</text></view>
+      <view class="hand-grade-copy"><view>{{handReview.grade}}</view><term-text text="{{handReview.outcomeTitle}} · 本手 {{handReview.heroDelta > 0 ? '+' : ''}}{{handReview.heroDelta}}BB" bind:termhelp="showTermTip"></term-text></view>
+    </view>
+    <view class="hand-review-summary"><term-text text="{{handReview.summary}}" bind:termhelp="showTermTip"></term-text></view>
+
+    <view class="review-highlight-grid">
+      <view class="review-highlight best"><text>做得最好</text><view><term-text text="{{handReview.bestTitle}}" bind:termhelp="showTermTip"></term-text></view><term-text text="{{handReview.bestCopy}}" bind:termhelp="showTermTip"></term-text></view>
+      <view class="review-highlight leak"><text>重点复盘</text><view><term-text text="{{handReview.leakTitle}}" bind:termhelp="showTermTip"></term-text></view><term-text text="{{handReview.leakCopy}}" bind:termhelp="showTermTip"></term-text></view>
+    </view>
+
+    <view class="review-timeline-title">按街复盘 · {{handReview.decisionCount}} 个决策点</view>
+    <view class="review-entry {{item.tone}}" wx:for="{{handReview.entries}}" wx:key="index">
+      <view class="review-entry-marker"><text>{{item.symbol}}</text><view></view></view>
+      <view class="review-entry-body">
+        <view class="review-entry-head"><text>{{item.streetLabel}}</text><text>{{item.resultLabel}}</text></view>
+        <view class="review-entry-action"><term-text text="你选择 {{item.selectedActionLabel}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="review-entry-recommend"><term-text text="当时建议：{{item.recommendedActionLabel}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="review-entry-metrics">
+          <term-text wx:if="{{item.equityPct !== null}}" text="权益 {{item.equityPct}}%" bind:termhelp="showTermTip"></term-text>
+          <term-text wx:if="{{item.requiredEquity}}" text="跟注门槛 {{item.requiredEquity}}%" bind:termhelp="showTermTip"></term-text>
+          <term-text wx:if="{{item.bluffRange}}" text="诈唬区间 {{item.bluffRange}}" bind:termhelp="showTermTip"></term-text>
+        </view>
+        <view class="review-entry-comment"><term-text text="{{item.comment}}" bind:termhelp="showTermTip"></term-text></view>
+        <view class="review-entry-risk"><term-text text="风险：{{item.risk}}" bind:termhelp="showTermTip"></term-text></view>
+      </view>
+    </view>
+    <view class="review-principle">评分只使用行动当时可见的信息。摊牌后看到的真实底牌和最终输赢，不会改变此前决策评分。</view>
+    <button class="primary-button feedback-continue" bindtap="closeHandReview">完成复盘</button>
+  </view>
+</view>
+
+<view wx:if="{{profileVisible}}" class="overlay-mask" catchtap="closeProfile">
+  <view class="profile-sheet safe-bottom" catchtap="noop">
+    <view class="sheet-handle"></view>
+    <view class="profile-head">
+      <view class="large-avatar" style="background:{{profilePlayer.profileColor}};">{{profilePlayer.avatar}}</view>
+      <view><view class="profile-name">{{profilePlayer.name}}</view><view class="profile-position"><term-text text="{{profilePlayer.position}} · {{profilePlayer.stackLabel}}BB" bind:termhelp="showTermTip"></term-text></view></view>
+      <view class="profile-type-pill" style="color:{{profilePlayer.profileColor}};"><term-text text="{{profilePlayer.profile.code}}" bind:termhelp="showTermTip"></term-text></view>
+    </view>
+    <view class="profile-type-name">{{profilePlayer.profile.name}}</view>
+    <view class="profile-summary"><term-text text="{{profilePlayer.profile.summary}}" bind:termhelp="showTermTip"></term-text></view>
+    <view class="trait-section">
+      <view class="trait-row"><text>松紧度</text><view class="trait-track"><view style="width:{{profilePlayer.profile.looseness}}%;background:{{profilePlayer.profileColor}};"></view></view><text>{{profilePlayer.profile.looseness}}</text></view>
+      <view class="trait-row"><text>侵略性</text><view class="trait-track"><view style="width:{{profilePlayer.profile.aggression}}%;background:{{profilePlayer.profileColor}};"></view></view><text>{{profilePlayer.profile.aggression}}</text></view>
+    </view>
+    <view class="tendency-grid">
+      <view><text class="tendency-value">{{profilePlayer.profile.tendencies.vpip}}%</text><term-text class="tendency-label" term-class="tendency-label" text="VPIP" bind:termhelp="showTermTip"></term-text></view>
+      <view><text class="tendency-value">{{profilePlayer.profile.tendencies.pfr}}%</text><term-text class="tendency-label" term-class="tendency-label" text="PFR" bind:termhelp="showTermTip"></term-text></view>
+      <view><text class="tendency-value">{{profilePlayer.profile.tendencies.threeBet}}%</text><term-text class="tendency-label" term-class="tendency-label" text="3-BET" bind:termhelp="showTermTip"></term-text></view>
+    </view>
+    <view class="profile-tip"><term-text text="{{profilePlayer.profile.tips.general}}" bind:termhelp="showTermTip"></term-text></view>
+    <view class="profile-disclaimer">模拟画像用于制造学习差异，不是对真实玩家的可靠统计。</view>
+    <button class="primary-button close-profile-button" bindtap="closeProfile">返回牌桌</button>
+  </view>
+</view>
+
+<view wx:if="{{termTipVisible && termTip}}" class="term-tip-layer" catchtap="hideTermTip">
+  <view class="term-tip-popover" style="{{termTipStyle}}" catchtap="noop">
+    <view class="term-tip-head">
+      <view>
+        <view class="term-tip-kicker">术语解释</view>
+        <view class="term-tip-title">{{termTip.title}}</view>
+        <view class="term-tip-english">{{termTip.english}}</view>
+      </view>
+      <button class="term-tip-close" bindtap="hideTermTip">×</button>
+    </view>
+    <view class="term-tip-summary">{{termTip.summary}}</view>
+    <view class="term-tip-warning"><text>别误会</text><view>{{termTip.warning}}</view></view>
+    <button class="term-tip-more" bindtap="openTermGlossary">查看完整解释与例子 <text>→</text></button>
+  </view>
+</view>

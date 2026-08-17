@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/glossary/glossary",
+    "pages/battle/battle",
+    "pages/trainer/trainer",
+    "pages/review/review",
+    "pages/library/library",
+    "pages/range/range"
+  ],
+  "window": {
+    "navigationBarTitleText": "GTO教科书",
+    "navigationBarBackgroundColor": "#102A24",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F4F0E7",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7B827C",
+    "selectedColor": "#176B56",
+    "backgroundColor": "#FFFCF5",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/review/review",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

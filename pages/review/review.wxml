@@ -1,0 +1,153 @@
+<view class="page review-page">
+  <view class="review-header">
+    <view class="eyebrow">MY PROGRESS</view>
+    <view class="review-title">我的学习</view>
+    <view class="score-board">
+      <view class="main-score">
+        <text class="main-score-value">{{stats.score}}</text>
+        <text class="main-score-label">综合得分</text>
+      </view>
+      <view class="score-stat">
+        <text>{{stats.total}}</text>
+        <text>累计训练</text>
+      </view>
+      <view class="score-stat">
+        <text>{{stats.correct}}</text>
+        <text>高频正确</text>
+      </view>
+      <view class="score-stat">
+        <text>{{stats.wrong}}</text>
+        <text>错误记录</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="review-tabs" scroll-x="true" show-scrollbar="false">
+    <view class="tab-row">
+      <button class="tab-button {{activeTab === 'mistakes' ? 'active' : ''}}" data-tab="mistakes" bindtap="switchTab">
+        错题 <text>{{stats.mistakeCount}}</text>
+      </button>
+      <button class="tab-button {{activeTab === 'favorites' ? 'active' : ''}}" data-tab="favorites" bindtap="switchTab">
+        收藏 <text>{{stats.favoriteCount}}</text>
+      </button>
+      <button class="tab-button {{activeTab === 'notes' ? 'active' : ''}}" data-tab="notes" bindtap="switchTab">
+        笔记 <text>{{stats.noteCount}}</text>
+      </button>
+      <button class="tab-button {{activeTab === 'history' ? 'active' : ''}}" data-tab="history" bindtap="switchTab">
+        记录 <text>{{stats.total}}</text>
+      </button>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{activeTab === 'mistakes'}}" class="content-section">
+    <view wx:if="{{mistakes.length}}" class="entry-list">
+      <view class="review-entry card" wx:for="{{mistakes}}" wx:key="key">
+        <button class="entry-main" data-spot-id="{{item.spotId}}" data-hand-id="{{item.handId}}" bindtap="openDetail">
+          <view class="entry-hand wrong-hand">{{item.handId}}</view>
+          <view class="entry-copy">
+            <view class="entry-title">{{item.spotTitle}}</view>
+            <view class="entry-meta">错选 {{item.selectedActionLabel}} · 共错 {{item.count}} 次</view>
+            <view class="entry-answer">高频：{{item.dominantLabel}} {{item.dominantFrequency}}%</view>
+          </view>
+          <text class="entry-chevron">›</text>
+        </button>
+        <view class="entry-footer">
+          <text>{{item.timeLabel}} 最近答错</text>
+          <button data-spot-id="{{item.spotId}}" data-hand-id="{{item.handId}}" bindtap="removeMistake">移出错题</button>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-state">
+      <view class="empty-icon">✓</view>
+      <view class="empty-title">错题本是空的</view>
+      <view class="empty-copy">Trainer 中选择 0% 行动后，题目会自动出现在这里。</view>
+      <button class="primary-button empty-button" bindtap="openTrainer">去训练</button>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'favorites'}}" class="content-section">
+    <view wx:if="{{favorites.length}}" class="entry-list">
+      <view class="review-entry card" wx:for="{{favorites}}" wx:key="key">
+        <button class="entry-main" data-spot-id="{{item.spotId}}" data-hand-id="{{item.handId}}" bindtap="openDetail">
+          <view class="entry-hand favorite-hand">{{item.handId}}</view>
+          <view class="entry-copy">
+            <view class="entry-title">{{item.spotTitle}}</view>
+            <view class="entry-meta">{{item.spotSubtitle}}</view>
+            <view class="entry-answer">高频：{{item.dominantLabel}} {{item.dominantFrequency}}%</view>
+          </view>
+          <text class="entry-chevron">›</text>
+        </button>
+        <view class="entry-footer">
+          <text>{{item.timeLabel}} 收藏</text>
+          <button data-spot-id="{{item.spotId}}" data-hand-id="{{item.handId}}" bindtap="removeFavorite">取消收藏</button>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty-state">
+      <view class="empty-icon star-icon">☆</view>
+      <view class="empty-title">还没有收藏</view>
+      <view class="empty-copy">在任意手牌详情中点“收藏”，方便以后快速复习。</view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'notes'}}" class="content-section">
+    <view wx:if="{{notes.length}}" class="entry-list">
+      <button
+        class="note-entry card"
+        wx:for="{{notes}}"
+        wx:key="key"
+        data-spot-id="{{item.spotId}}"
+        data-hand-id="{{item.handId}}"
+        bindtap="openDetail"
+      >
+        <view class="note-entry-head">
+          <view class="note-entry-context"><text>{{item.handId}}</text> {{item.spotTitle}}</view>
+          <text class="note-time">{{item.timeLabel}}</text>
+        </view>
+        <view class="note-text">{{item.text}}</view>
+        <view class="note-link">打开策略并编辑 →</view>
+      </button>
+    </view>
+    <view wx:else class="empty-state">
+      <view class="empty-icon note-empty-icon">✎</view>
+      <view class="empty-title">开始写第一条笔记</view>
+      <view class="empty-copy">笔记会绑定具体 Spot 和手牌，不会与其他场景混在一起。</view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'history'}}" class="content-section">
+    <view wx:if="{{history.length}}" class="history-list card">
+      <button
+        class="history-row"
+        wx:for="{{history}}"
+        wx:key="id"
+        data-spot-id="{{item.spotId}}"
+        data-hand-id="{{item.handId}}"
+        bindtap="openDetail"
+      >
+        <view class="history-result {{item.resultType}}">
+          {{item.resultType === 'correct' ? '✓' : (item.resultType === 'acceptable' ? '≈' : '×')}}
+        </view>
+        <view class="history-copy">
+          <view><text class="history-hand">{{item.handId}}</text> · {{item.spotTitle}}</view>
+          <view class="history-meta">{{item.originLabel}} · {{item.selectedActionLabel}} · {{item.resultLabel}}</view>
+        </view>
+        <text class="history-time">{{item.timeLabel}}</text>
+      </button>
+    </view>
+    <view wx:else class="empty-state">
+      <view class="empty-icon">◎</view>
+      <view class="empty-title">还没有训练记录</view>
+      <view class="empty-copy">完成 Trainer 的第一道题后，记录会保存在本机。</view>
+      <button class="primary-button empty-button" bindtap="openTrainer">开始训练</button>
+    </view>
+  </view>
+
+  <view class="local-data-card">
+    <view>
+      <view class="local-data-title">仅保存在本机</view>
+      <view class="local-data-copy">没有账号、服务器或云同步。清理微信数据可能导致学习记录丢失。</view>
+    </view>
+    <button bindtap="resetAllData">清空数据</button>
+  </view>
+</view>

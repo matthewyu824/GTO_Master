@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "opponentTypes": [
+    {
+      "id": "nit",
+      "code": "NIT",
+      "name": "岩石型",
+      "color": "#65746D",
+      "looseness": 18,
+      "aggression": 32,
+      "summary": "入池很谨慎，主动加注时往往集中在较强范围。",
+      "tendencies": {"vpip": 16, "pfr": 11, "threeBet": 4},
+      "tips": {
+        "facingOpen": "面对偏紧玩家的主动开池，不要仅凭类型标签自动弃牌；先以手册基线决策，再结合长期样本收紧边缘继续范围。",
+        "defendingBlind": "偏紧玩家可能在盲注位弃牌过多，边缘开池可以观察性增加，但不要把一次弃牌当作稳定读牌。",
+        "general": "尊重其主动进攻范围，同时留意样本量不足造成的误判。"
+      }
+    },
+    {
+      "id": "tag",
+      "code": "TAG",
+      "name": "紧凶型",
+      "color": "#176B56",
+      "looseness": 38,
+      "aggression": 74,
+      "summary": "选择性入池，进入底池后倾向主动施压。",
+      "tendencies": {"vpip": 24, "pfr": 20, "threeBet": 9},
+      "tips": {
+        "facingOpen": "其位置开池通常具备合理结构。保持手册中的跟注与再加注组合，避免把强度判断得过于极端。",
+        "defendingBlind": "盲注防守通常比较成体系，开池后应预期遇到跟注和 3-bet，而不是默认拿下底池。",
+        "general": "这是相对均衡的常客画像，优先执行基线策略。"
+      }
+    },
+    {
+      "id": "lag",
+      "code": "LAG",
+      "name": "松凶型",
+      "color": "#B85A43",
+      "looseness": 78,
+      "aggression": 88,
+      "summary": "入池范围宽、主动性强，会频繁制造高压节点。",
+      "tendencies": {"vpip": 42, "pfr": 34, "threeBet": 16},
+      "tips": {
+        "facingOpen": "其按钮位开池可能明显偏宽。可关注手册中的价值 3-bet 和可继续范围，但不要因一次激进动作盲目扩大。",
+        "defendingBlind": "对手可能用宽范围反击你的开池；减少情绪化应对，提前明确哪些组合愿意面对 3-bet。",
+        "general": "用结构化范围对抗频繁施压，避免为“抓他”而偏离过多。"
+      }
+    },
+    {
+      "id": "calling-station",
+      "code": "CS",
+      "name": "跟注站",
+      "color": "#3E718D",
+      "looseness": 82,
+      "aggression": 22,
+      "summary": "喜欢跟注看牌，主动再加注频率通常较低。",
+      "tendencies": {"vpip": 46, "pfr": 14, "threeBet": 4},
+      "tips": {
+        "facingOpen": "被动玩家主动开池未必等于绝对强牌，但可先降低其纯诈唬权重，再依据位置和样本修正。",
+        "defendingBlind": "盲注跟注可能偏宽。开池仍可保持价值导向，但不要假设所有边缘牌都能直接逼弃。",
+        "general": "重视价值，降低没有后续计划的纯诈唬。"
+      }
+    },
+    {
+      "id": "balanced",
+      "code": "REG",
+      "name": "均衡常客",
+      "color": "#8B6A35",
+      "looseness": 50,
+      "aggression": 58,
+      "summary": "频率相对稳定，会根据位置与对手做适度调整。",
+      "tendencies": {"vpip": 28, "pfr": 23, "threeBet": 10},
+      "tips": {
+        "facingOpen": "缺乏明确漏洞时，以手册基线为主，不要只凭短期印象进行大幅剥削调整。",
+        "defendingBlind": "预期对手会用合理范围防守。关注自己的范围结构，而非追求每次都偷到盲注。",
+        "general": "先建立可靠样本，再决定是否偏离基线。"
+      }
+    }
+  ]
+}

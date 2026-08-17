@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "模拟实战",
+  "disableScroll": true,
+  "usingComponents": {
+    "term-text": "/components/term-text/term-text"
+  }
+}

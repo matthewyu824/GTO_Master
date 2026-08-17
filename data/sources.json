@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "demo-original-v1",
+      "type": "original-demo",
+      "title": "《GTO教科书》原创演示策略集",
+      "author": "MVP 示例数据",
+      "edition": "v1",
+      "copyrightStatus": "original-demo",
+      "note": "所有频率与解释均为虚构示例，仅用于演示产品功能，不构成实战建议。"
+    }
+  ]
+}

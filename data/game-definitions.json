@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "gameDefinitions": [
+    {
+      "id": "cash-6max-100bb",
+      "name": "常规 Cash",
+      "variant": "NLHE",
+      "tableSize": 6,
+      "effectiveStackBb": 100,
+      "anteBb": 0,
+      "rakeModel": "demo-unspecified",
+      "status": "active",
+      "tags": ["常规桌", "6-max", "100BB"]
+    },
+    {
+      "id": "squid-placeholder",
+      "name": "鱿鱼",
+      "variant": "custom",
+      "tableSize": null,
+      "effectiveStackBb": null,
+      "anteBb": null,
+      "rakeModel": null,
+      "status": "placeholder",
+      "tags": ["待定义"]
+    }
+  ]
+}

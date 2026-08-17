@@ -1,0 +1,123 @@
+<view class="page home-page">
+  <view class="hero">
+    <view class="hero-topline">
+      <text class="hero-kicker">PRIVATE STUDY EDITION</text>
+      <text class="hero-mark">♠</text>
+    </view>
+    <view class="hero-title">GTO教科书</view>
+    <view class="hero-subtitle">把策略、原理和复盘，装进一本随身教科书。</view>
+    <view class="hero-rule"></view>
+    <view class="hero-meta">
+      <text>6-MAX · 100BB</text>
+      <text>{{spotCount}} SPOTS · {{handCount}} HANDS</text>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view>
+      <view class="eyebrow">CONTINUE LEARNING</view>
+      <view class="section-title">今天想练什么？</view>
+    </view>
+    <view class="score-ring">
+      <text class="score-number">{{stats.score}}</text>
+      <text class="score-unit">分</text>
+    </view>
+  </view>
+
+  <button class="feature-card strategy-card" bindtap="openLibrary">
+    <view class="feature-number">01</view>
+    <view class="feature-copy">
+      <view class="feature-title">策略库</view>
+      <view class="feature-desc">查看 13×13 手牌矩阵，理解行动频率与背后的原理。</view>
+      <view class="feature-link">打开 Preflop 策略 <text>→</text></view>
+    </view>
+    <view class="feature-suits">A♠ K♠</view>
+  </button>
+
+  <button class="feature-card battle-card" bindtap="openBattle">
+    <view class="feature-number">02</view>
+    <view class="feature-copy">
+      <view class="feature-title">模拟实战</view>
+      <view class="feature-desc">和 5 类风格不同的模拟玩家同桌，从翻前一路打到河牌与摊牌。</view>
+      <view class="feature-link">坐上牌桌 <text>→</text></view>
+    </view>
+    <view class="table-miniature">
+      <view></view><view></view><view></view><view></view><view></view>
+    </view>
+    <view class="feature-stat battle-feature-stat">
+      <text class="feature-stat-number">{{battleStats.handCount}}</text>
+      <text class="feature-stat-label">完成牌局</text>
+    </view>
+  </button>
+
+  <button class="feature-card trainer-card" bindtap="openTrainer">
+    <view class="feature-number">03</view>
+    <view class="feature-copy">
+      <view class="feature-title">Trainer</view>
+      <view class="feature-desc">随机抽取 Spot，即时查看频率与判定。</view>
+      <view class="feature-link">开始一组训练 <text>→</text></view>
+    </view>
+    <view class="feature-stat">
+      <text class="feature-stat-number">{{stats.total}}</text>
+      <text class="feature-stat-label">累计答题</text>
+    </view>
+  </button>
+
+  <view class="section-head glossary-section-head">
+    <view>
+      <view class="eyebrow">BEGINNER'S GUIDE</view>
+      <view class="section-title">看懂提示里的数字</view>
+    </view>
+    <view class="glossary-count">{{glossaryCount}} 个术语</view>
+  </view>
+
+  <button class="home-glossary-card" bindtap="openGlossary">
+    <view class="home-glossary-top">
+      <view>
+        <view class="home-glossary-title">新手术语词典</view>
+        <view class="home-glossary-copy">先弄清三个概率各自在回答什么问题</view>
+      </view>
+      <view class="home-glossary-arrow">→</view>
+    </view>
+    <view class="home-metric-grid">
+      <view class="home-metric equity">
+        <text>42%</text>
+        <text>我的估计权益</text>
+        <text>长期平均能分到多少底池</text>
+      </view>
+      <view class="home-metric threshold">
+        <text>25%</text>
+        <text>直接跟注门槛</text>
+        <text>这次跟注至少需要多少权益</text>
+      </view>
+      <view class="home-metric bluff">
+        <text>12–26%</text>
+        <text>对手诈唬区间</text>
+        <text>下注范围里估计有多少诈唬</text>
+      </view>
+    </view>
+    <view class="home-glossary-tip">
+      <view class="tip-dot"></view>
+      <text>权益和门槛可以比较；诈唬区间是另一件事，不是你的胜率。</text>
+    </view>
+    <view class="home-glossary-link">查看白话解释、例子和常见误区 <text>›</text></view>
+  </button>
+
+  <view class="quick-grid">
+    <button class="quick-card" data-target="mistakes" bindtap="openReview">
+      <view class="quick-icon mistake-icon">×</view>
+      <view class="quick-label">错题本</view>
+      <view class="quick-meta">{{stats.mistakeCount}} 道待复习</view>
+    </button>
+    <button class="quick-card" data-target="notes" bindtap="openReview">
+      <view class="quick-icon note-icon">✎</view>
+      <view class="quick-label">笔记与收藏</view>
+      <view class="quick-meta">{{stats.noteCount}} 条笔记 · {{stats.favoriteCount}} 个收藏</view>
+    </button>
+  </view>
+
+  <view class="disclaimer">
+    <text class="disclaimer-mark">i</text>
+    <text>当前为功能演示数据，不代表真实 GTO 解，也不构成实战建议。</text>
+  </view>
+</view>

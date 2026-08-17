@@ -1,0 +1,10 @@
+{
+  "name": "gto-textbook-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《GTO教科书》微信原生小程序 MVP",
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "check": "node scripts/check-project.mjs && node scripts/test-core.cjs && node scripts/test-glossary-page.cjs && node scripts/test-term-highlights.cjs && node scripts/test-poker-bot.cjs && node scripts/test-poker-frequency.cjs && node scripts/test-poker-engine.cjs && node scripts/test-poker-manual.cjs && node scripts/test-poker-advisor.cjs && node scripts/test-battle-page.cjs"
+  }
+}

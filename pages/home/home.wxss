@@ -1,0 +1,472 @@
+.home-page {
+  padding-top: 24rpx;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 34rpx 34rpx 30rpx;
+  border-radius: 32rpx;
+  background: #102a24;
+  box-shadow: 0 20rpx 54rpx rgba(16, 42, 36, 0.24);
+  color: #fffdf7;
+}
+
+.hero::after {
+  position: absolute;
+  right: -70rpx;
+  bottom: -150rpx;
+  width: 360rpx;
+  height: 360rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  box-shadow: 0 0 0 52rpx rgba(255, 255, 255, 0.025), 0 0 0 104rpx rgba(255, 255, 255, 0.02);
+  content: '';
+}
+
+.hero-topline,
+.hero-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-kicker,
+.hero-meta {
+  color: rgba(255, 253, 247, 0.66);
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.hero-mark {
+  color: #d6aa61;
+  font-size: 30rpx;
+}
+
+.hero-title {
+  position: relative;
+  z-index: 1;
+  margin-top: 48rpx;
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 64rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+}
+
+.hero-subtitle {
+  position: relative;
+  z-index: 1;
+  margin-top: 16rpx;
+  color: rgba(255, 253, 247, 0.76);
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.hero-rule {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 1rpx;
+  margin: 42rpx 0 24rpx;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 54rpx 4rpx 26rpx;
+}
+
+.section-title {
+  margin-top: 8rpx;
+}
+
+.score-ring {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  width: 86rpx;
+  height: 86rpx;
+  padding-top: 18rpx;
+  border: 5rpx solid #c8a15d;
+  border-radius: 50%;
+  background: #fffaf0;
+}
+
+.score-number {
+  font-family: Georgia, serif;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.score-unit {
+  margin-left: 2rpx;
+  color: #747d77;
+  font-size: 18rpx;
+}
+
+.feature-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 250rpx;
+  margin-bottom: 22rpx;
+  padding: 30rpx;
+  overflow: hidden;
+  border: 1rpx solid var(--border);
+  border-radius: 28rpx;
+  background: var(--paper-light);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.feature-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 16rpx;
+  background: var(--forest-soft);
+  color: var(--forest);
+  font-family: Georgia, serif;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.feature-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  margin-left: 22rpx;
+  padding-right: 100rpx;
+}
+
+.feature-title {
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.feature-desc {
+  margin-top: 12rpx;
+  color: var(--ink-soft);
+  font-size: 24rpx;
+  line-height: 1.55;
+}
+
+.feature-link {
+  margin-top: 26rpx;
+  color: var(--forest);
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.feature-link text {
+  margin-left: 8rpx;
+}
+
+.feature-suits {
+  position: absolute;
+  right: -12rpx;
+  bottom: 8rpx;
+  color: rgba(23, 107, 86, 0.09);
+  font-family: Georgia, serif;
+  font-size: 82rpx;
+  font-weight: 700;
+  transform: rotate(-8deg);
+}
+
+.trainer-card {
+  background: #e4eee8;
+}
+
+.battle-card {
+  min-height: 270rpx;
+  border-color: rgba(217, 181, 111, 0.22);
+  background: var(--forest-deep);
+  color: #fff;
+}
+
+.battle-card .feature-number {
+  background: rgba(217, 181, 111, 0.16);
+  color: #e1c58e;
+}
+
+.battle-card .feature-desc,
+.battle-card .feature-stat-label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.battle-card .feature-link,
+.battle-card .feature-stat-number {
+  color: #e1c58e;
+}
+
+.table-miniature {
+  position: absolute;
+  right: 22rpx;
+  top: 28rpx;
+  width: 120rpx;
+  height: 76rpx;
+  border: 5rpx solid rgba(217, 181, 111, 0.32);
+  border-radius: 50%;
+  background: #1b5a46;
+}
+
+.table-miniature view {
+  position: absolute;
+  width: 17rpx;
+  height: 17rpx;
+  border-radius: 50%;
+  background: #d9b56f;
+}
+
+.table-miniature view:nth-child(1) { top: -11rpx; left: 48rpx; }
+.table-miniature view:nth-child(2) { top: 20rpx; left: -11rpx; }
+.table-miniature view:nth-child(3) { top: 20rpx; right: -11rpx; }
+.table-miniature view:nth-child(4) { bottom: -10rpx; left: 19rpx; }
+.table-miniature view:nth-child(5) { right: 19rpx; bottom: -10rpx; }
+
+.battle-feature-stat {
+  right: 27rpx;
+  bottom: 25rpx;
+}
+
+.trainer-card .feature-number {
+  background: #fffaf0;
+}
+
+.glossary-section-head {
+  margin-top: 48rpx;
+}
+
+.glossary-count {
+  padding: 9rpx 16rpx;
+  border-radius: 999rpx;
+  background: var(--gold-soft);
+  color: #8d672c;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.home-glossary-card {
+  width: 100%;
+  margin-bottom: 22rpx;
+  padding: 30rpx;
+  border: 1rpx solid rgba(191, 141, 60, 0.28);
+  border-radius: 28rpx;
+  background: #fffaf0;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.home-glossary-top,
+.home-glossary-tip,
+.home-glossary-link {
+  display: flex;
+  align-items: center;
+}
+
+.home-glossary-top {
+  justify-content: space-between;
+}
+
+.home-glossary-title {
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.home-glossary-copy {
+  margin-top: 6rpx;
+  color: var(--ink-soft);
+  font-size: 21rpx;
+}
+
+.home-glossary-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #fff;
+  font-size: 26rpx;
+}
+
+.home-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10rpx;
+  margin-top: 24rpx;
+}
+
+.home-metric {
+  min-width: 0;
+  padding: 18rpx 12rpx;
+  border: 1rpx solid rgba(19, 37, 31, 0.08);
+  border-radius: 18rpx;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.home-metric > text {
+  display: block;
+}
+
+.home-metric > text:first-child {
+  color: var(--forest);
+  font-family: Georgia, serif;
+  font-size: 28rpx;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.home-metric.threshold > text:first-child {
+  color: #8d672c;
+}
+
+.home-metric.bluff > text:first-child {
+  color: #a45a45;
+}
+
+.home-metric > text:nth-child(2) {
+  margin-top: 5rpx;
+  font-size: 18rpx;
+  font-weight: 700;
+}
+
+.home-metric > text:last-child {
+  margin-top: 7rpx;
+  color: #7a817c;
+  font-size: 16rpx;
+  line-height: 1.35;
+}
+
+.home-glossary-tip {
+  align-items: flex-start;
+  margin-top: 18rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 16rpx;
+  background: #e7f0eb;
+  color: #315c4e;
+  font-size: 19rpx;
+  line-height: 1.5;
+}
+
+.tip-dot {
+  flex: none;
+  width: 9rpx;
+  height: 9rpx;
+  margin: 9rpx 10rpx 0 0;
+  border-radius: 50%;
+  background: var(--forest);
+}
+
+.home-glossary-link {
+  justify-content: space-between;
+  margin-top: 20rpx;
+  color: var(--forest);
+  font-size: 21rpx;
+  font-weight: 700;
+}
+
+.home-glossary-link text {
+  font-size: 30rpx;
+}
+
+.feature-stat {
+  position: absolute;
+  right: 28rpx;
+  bottom: 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.feature-stat-number {
+  color: var(--forest);
+  font-family: Georgia, serif;
+  font-size: 50rpx;
+  font-weight: 700;
+}
+
+.feature-stat-label {
+  color: var(--ink-soft);
+  font-size: 20rpx;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.quick-card {
+  min-height: 210rpx;
+  padding: 26rpx;
+  border: 1rpx solid var(--border);
+  border-radius: 26rpx;
+  background: var(--paper-light);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.quick-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 50%;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.mistake-icon {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.note-icon {
+  background: var(--gold-soft);
+  color: #8d672c;
+}
+
+.quick-label {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.quick-meta {
+  margin-top: 8rpx;
+  color: var(--ink-soft);
+  font-size: 21rpx;
+  line-height: 1.4;
+}
+
+.disclaimer {
+  display: flex;
+  align-items: flex-start;
+  margin: 34rpx 8rpx 8rpx;
+  color: #7c817d;
+  font-size: 21rpx;
+  line-height: 1.5;
+}
+
+.disclaimer-mark {
+  flex: none;
+  width: 30rpx;
+  height: 30rpx;
+  margin: 2rpx 12rpx 0 0;
+  border: 1rpx solid #9da29e;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 28rpx;
+}

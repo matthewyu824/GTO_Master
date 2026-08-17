@@ -1,0 +1,57 @@
+<view class="page library-page">
+  <view class="library-intro">
+    <view class="eyebrow">PREFLOP LIBRARY</view>
+    <view class="intro-title">从场景进入策略</view>
+    <view class="intro-copy">策略按玩法定义、策略包和 Spot 组织，以后可继续导入不同书籍或个人整理的数据。</view>
+  </view>
+
+  <block wx:for="{{groups}}" wx:key="*this" wx:for-item="group">
+    <view class="game-section">
+      <view class="game-heading">
+        <view>
+          <view class="game-title">{{group.game.name}}</view>
+          <view class="tag-row">
+            <text class="pill game-tag" wx:for="{{group.game.tags}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+        <text class="game-status {{group.game.status === 'active' ? 'active' : ''}}">
+          {{group.game.status === 'active' ? '可学习' : '待导入'}}
+        </text>
+      </view>
+
+      <view wx:if="{{group.spots.length}}" class="spot-list card">
+        <button
+          class="spot-row"
+          wx:for="{{group.spots}}"
+          wx:key="id"
+          data-spot-id="{{item.id}}"
+          bindtap="openSpot"
+        >
+          <view class="spot-badge">{{item.category === 'RFI' ? 'RFI' : 'VS'}}</view>
+          <view class="spot-copy">
+            <view class="spot-title">{{item.title}}</view>
+            <view class="spot-subtitle">{{item.subtitle}}</view>
+          </view>
+          <view class="spot-count">
+            <text>{{item.handCount}}</text>
+            <text class="spot-count-label">条示例</text>
+          </view>
+          <text class="chevron">›</text>
+        </button>
+      </view>
+
+      <button wx:else class="placeholder-card" bindtap="showPlaceholder">
+        <view class="placeholder-icon">＋</view>
+        <view>
+          <view class="placeholder-title">尚未导入策略</view>
+          <view class="placeholder-copy">玩法入口和数据结构已经预留。</view>
+        </view>
+      </button>
+    </view>
+  </block>
+
+  <view class="data-notice">
+    <view class="notice-title">关于演示数据</view>
+    <view>所有频率与文字均为原创虚构示例，只用于验证产品交互，不复制任何书籍内容。</view>
+  </view>
+</view>

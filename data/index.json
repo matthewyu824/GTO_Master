@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "packs": [
+    {
+      "id": "demo-cash-6max-100bb",
+      "file": "packs/demo-cash-6max-100bb.json",
+      "enabled": true,
+      "order": 10
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+page {
+  --ink: #13251f;
+  --ink-soft: #58655f;
+  --paper: #f4f0e7;
+  --paper-light: #fffcf5;
+  --paper-deep: #e9e1d2;
+  --forest: #176b56;
+  --forest-deep: #102a24;
+  --forest-soft: #dcebe4;
+  --gold: #bf8d3c;
+  --gold-soft: #f5e8cf;
+  --danger: #b94b46;
+  --danger-soft: #f9e3df;
+  --border: rgba(19, 37, 31, 0.12);
+  --shadow: 0 12rpx 36rpx rgba(16, 42, 36, 0.08);
+
+  box-sizing: border-box;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+}
+
+view,
+text,
+button,
+input,
+textarea,
+scroll-view {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button::after {
+  display: none;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 32rpx 28rpx 48rpx;
+}
+
+.card {
+  border: 1rpx solid var(--border);
+  border-radius: 28rpx;
+  background: var(--paper-light);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  color: var(--forest);
+  font-size: 22rpx;
+  font-weight: 700;
+  letter-spacing: 3rpx;
+  text-transform: uppercase;
+}
+
+.section-title {
+  color: var(--ink);
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  background: var(--forest-soft);
+  color: var(--forest);
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92rpx;
+  padding: 0 32rpx;
+  border-radius: 24rpx;
+  background: var(--forest);
+  color: #fff;
+  font-weight: 700;
+}
+
+.secondary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 82rpx;
+  padding: 0 28rpx;
+  border: 1rpx solid var(--border);
+  border-radius: 22rpx;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.safe-bottom {
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+}

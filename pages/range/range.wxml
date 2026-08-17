@@ -1,0 +1,128 @@
+<view wx:if="{{spot}}" class="range-page">
+  <view class="range-header">
+    <view class="range-heading-row">
+      <view>
+        <view class="eyebrow">{{spot.category}}</view>
+        <view class="range-title">{{spot.title}}</view>
+      </view>
+      <view class="stack-badge">{{spot.stackBb}}<text>BB</text></view>
+    </view>
+    <view class="range-subtitle">{{spot.subtitle}}</view>
+    <view class="tag-row">
+      <text class="pill range-tag" wx:for="{{spot.gameTags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="legend-card">
+    <view class="legend-head">
+      <text>行动图例</text>
+      <text class="muted">{{handCount}} / 169 条示例</text>
+    </view>
+    <view class="legend-list">
+      <view class="legend-item" wx:for="{{spot.actions}}" wx:key="id">
+        <view class="legend-color" style="background:{{item.color}};"></view>
+        <text>{{item.label}}</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-color mixed-color"></view>
+        <text>混合策略</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="matrix-label-row">
+    <view class="section-title matrix-title">13×13 手牌矩阵</view>
+    <text class="muted">左右滑动查看</text>
+  </view>
+
+  <scroll-view class="matrix-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+    <view class="matrix-canvas">
+      <view class="matrix-row" wx:for="{{matrix}}" wx:key="rank" wx:for-item="row">
+        <button
+          class="matrix-cell {{cell.hasData ? 'has-data' : ''}}"
+          wx:for="{{row.cells}}"
+          wx:key="handId"
+          wx:for-item="cell"
+          style="{{cell.style}}"
+          data-hand-id="{{cell.handId}}"
+          data-has-data="{{cell.hasData}}"
+          bindtap="selectHand"
+        >
+          <text class="cell-hand">{{cell.handId}}</text>
+          <text wx:if="{{cell.hasData}}" class="cell-action">{{cell.dominantShortLabel}}</text>
+        </button>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="matrix-tip">
+    <text class="tip-mark">↗</text>
+    <text>右上为同花牌，左下为非同花牌，对角线为口袋对子。点击有颜色的手牌查看详情。</text>
+  </view>
+
+  <view class="source-card card">
+    <view class="source-kicker">SOURCE</view>
+    <view class="source-title">{{spot.source.title}}</view>
+    <view class="source-locator">{{spot.sourceLocator}}</view>
+    <view class="source-note">{{spot.source.note}}</view>
+  </view>
+</view>
+
+<view wx:if="{{detailVisible}}" class="detail-mask" catchtap="closeDetail">
+  <view class="detail-sheet safe-bottom" catchtap="noop">
+    <view class="sheet-handle"></view>
+    <view class="detail-heading">
+      <view>
+        <view class="detail-hand">{{selectedHandId}}</view>
+        <view class="detail-spot">{{spot.title}} · {{spot.stackBb}}BB</view>
+      </view>
+      <button class="favorite-button {{favorite ? 'active' : ''}}" bindtap="toggleFavorite">
+        <text>{{favorite ? '★' : '☆'}}</text>
+        <text>{{favorite ? '已收藏' : '收藏'}}</text>
+      </button>
+    </view>
+
+    <view class="detail-section">
+      <view class="detail-section-title">行动频率</view>
+      <view class="frequency-row" wx:for="{{selectedHand.frequencyRows}}" wx:key="id">
+        <view class="frequency-label-row">
+          <view class="frequency-action">
+            <view class="frequency-dot" style="background:{{item.color}};"></view>
+            <text>{{item.label}}</text>
+          </view>
+          <text class="frequency-value">{{item.frequency}}%</text>
+        </view>
+        <view class="frequency-track">
+          <view class="frequency-fill" style="{{item.barStyle}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="principle-card">
+      <view class="detail-section-title">为什么这样打？</view>
+      <view class="principle-copy">{{selectedHand.principle}}</view>
+      <view class="principle-warning">这是产品功能演示，不是真实策略建议。</view>
+    </view>
+
+    <view class="detail-section">
+      <view class="detail-section-title">来源</view>
+      <view class="detail-source-title">{{spot.source.title}}</view>
+      <view class="detail-source-meta">{{spot.sourceLocator}} · {{spot.source.edition}}</view>
+    </view>
+
+    <view class="detail-section note-section">
+      <view class="note-title-row">
+        <view class="detail-section-title">我的笔记</view>
+        <text class="note-count">{{noteDraft.length}} / 500</text>
+      </view>
+      <textarea
+        class="note-input"
+        maxlength="500"
+        value="{{noteDraft}}"
+        placeholder="记录你的理解、实战倾向或复习重点……"
+        bindinput="updateNote"
+      />
+      <button class="primary-button save-note-button" bindtap="saveNote">保存笔记</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,16 @@
+:host {
+  display: inline;
+}
+
+.term-text-root {
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+}
+
+.term-highlight {
+  padding: 0 2rpx;
+  border-bottom: 2rpx dashed currentColor;
+  color: #c48a32;
+  font-weight: 700;
+}

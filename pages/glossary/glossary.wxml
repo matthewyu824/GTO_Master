@@ -1,0 +1,104 @@
+<view class="glossary-page">
+  <view class="glossary-hero">
+    <view class="glossary-hero-top"><text>BEGINNER'S DICTIONARY</text><text>{{totalCount}} TERMS</text></view>
+    <view class="glossary-title"><text>看懂提示，</text><text>再决定怎么打。</text></view>
+    <view class="glossary-subtitle">这里不要求你背公式。先知道每个数字在回答什么问题，再慢慢理解范围与策略。</view>
+  </view>
+
+  <view class="probability-primer card">
+    <view class="primer-kicker">先看懂这三个概率</view>
+    <view class="primer-title">河牌示例：底池 100BB，对手下注 50BB</view>
+    <view class="primer-copy">你需要决定是否再投入 50BB 跟注。系统可能给出下面三组数字：</view>
+
+    <view class="primer-metrics">
+      <view class="primer-metric equity">
+        <view class="metric-head"><text>42%</text><text>我的估计权益</text></view>
+        <view>相似局面重复很多次，你平均能获得约 42% 的底池份额。</view>
+      </view>
+      <view class="primer-metric threshold">
+        <view class="metric-head"><text>25%</text><text>直接跟注门槛</text></view>
+        <view>跟 50BB 去争夺最终 200BB：50 ÷ 200 = 25%。</view>
+      </view>
+      <view class="primer-metric bluff">
+        <view class="metric-head"><text>12–26%</text><text>对手诈唬区间</text></view>
+        <view>对手可能下注的范围中，约 12–26% 被估为诈唬候选。</view>
+      </view>
+    </view>
+
+    <view class="primer-conclusion">
+      <view class="conclusion-formula"><text>42%</text><text>−</text><text>25%</text><text>=</text><text>+17</text><text>个百分点</text></view>
+      <view class="conclusion-title">先比较“权益”和“门槛”</view>
+      <view class="conclusion-copy">权益高于门槛，说明直接赔率允许跟注；但还要考虑估算误差。诈唬区间描述的是对手下注范围结构，不能直接拿来和你的权益相减。</view>
+    </view>
+  </view>
+
+  <view class="dictionary-section">
+    <view class="dictionary-head">
+      <view><view class="eyebrow">POKER GLOSSARY</view><view class="section-title">新手术语词典</view></view>
+      <text>{{resultCount}} / {{totalCount}}</text>
+    </view>
+
+    <view class="glossary-search">
+      <text class="search-icon">⌕</text>
+      <input
+        value="{{query}}"
+        placeholder="搜索：权益、SPR、3-bet、阻断…"
+        placeholder-class="search-placeholder"
+        bindinput="searchTerms"
+        confirm-type="search"
+      />
+      <button wx:if="{{query}}" class="search-clear" bindtap="clearSearch">×</button>
+    </view>
+
+    <scroll-view class="category-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="category-row">
+        <button
+          class="category-chip {{activeCategory === item.id ? 'active' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="id"
+          data-category-id="{{item.id}}"
+          bindtap="selectCategory"
+        ><text>{{item.icon}}</text><text>{{item.shortLabel}}</text></button>
+      </view>
+    </scroll-view>
+
+    <view wx:if="{{visibleTerms.length}}" class="term-list">
+      <view class="term-card {{item.expanded ? 'expanded' : ''}}" wx:for="{{visibleTerms}}" wx:key="id">
+        <button class="term-summary" data-term-id="{{item.id}}" bindtap="toggleTerm">
+          <view class="term-heading">
+            <view class="term-category">{{item.categoryLabel}}</view>
+            <view class="term-title-row"><text>{{item.title}}</text><text>{{item.english}}</text></view>
+          </view>
+          <view class="term-toggle">{{item.expanded ? '−' : '+'}}</view>
+        </button>
+        <view class="term-one-line">{{item.summary}}</view>
+        <view wx:if="{{item.expanded}}" class="term-detail">
+          <view class="alias-row" wx:if="{{item.aliases.length}}">
+            <text>你还可能看到</text>
+            <view><text wx:for="{{item.aliases}}" wx:key="*this">{{item}}</text></view>
+          </view>
+          <view class="explain-block">
+            <view class="block-label"><text>01</text><text>白话解释</text></view>
+            <view>{{item.meaning}}</view>
+          </view>
+          <view class="explain-block example">
+            <view class="block-label"><text>02</text><text>举个例子</text></view>
+            <view>{{item.example}}</view>
+          </view>
+          <view class="warning-block"><text>别误会</text><view>{{item.warning}}</view></view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-glossary card">
+      <view>没有找到这个词</view>
+      <text>可以换成中文简称或英文缩写再试一次。</text>
+      <button bindtap="clearSearch">查看全部术语</button>
+    </view>
+  </view>
+
+  <view class="glossary-footer">
+    <text>学习提醒</text>
+    <view>提示中的概率都是基于可见行动和估计范围的教学计算，不是读取对手真实底牌，也不是实时 Solver 精确解。</view>
+  </view>
+</view>

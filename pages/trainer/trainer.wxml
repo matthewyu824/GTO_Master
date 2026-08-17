@@ -1,0 +1,111 @@
+<view class="page trainer-page">
+  <view class="trainer-topline">
+    <view>
+      <view class="eyebrow">PREFLOP TRAINER</view>
+      <view class="trainer-title">策略训练</view>
+    </view>
+    <picker
+      class="spot-picker"
+      mode="selector"
+      range="{{spotOptions}}"
+      range-key="title"
+      value="{{selectedSpotIndex}}"
+      bindchange="changeSpot"
+    >
+      <view class="picker-value">{{spotOptions[selectedSpotIndex].title}}⌄</view>
+    </picker>
+  </view>
+
+  <view wx:if="{{question}}" class="question-card">
+    <view class="question-meta-row">
+      <text class="question-number">RANDOM SPOT</text>
+      <text class="question-stack">{{question.spot.stackBb}}BB</text>
+    </view>
+    <view class="question-spot">{{question.spot.title}}</view>
+    <view class="question-situation">{{question.spot.subtitle}}</view>
+
+    <view class="hand-stage">
+      <view class="card-back left-card"></view>
+      <view class="poker-card first-card">
+        <text class="card-rank">{{question.firstRank}}</text>
+        <text class="card-suit">♠</text>
+      </view>
+      <view class="poker-card second-card {{question.secondCardRed ? 'red-card' : ''}}">
+        <text class="card-rank">{{question.secondRank}}</text>
+        <text class="card-suit">{{question.secondSuit}}</text>
+      </view>
+      <view class="card-back right-card"></view>
+    </view>
+    <view class="hand-name">{{question.handId}}</view>
+    <view class="hand-type">{{question.handType}}</view>
+    <view class="question-prompt">你的行动？</view>
+
+    <view class="action-grid">
+      <button
+        class="action-button {{selectedActionId === item.id ? 'selected' : ''}}"
+        wx:for="{{question.actions}}"
+        wx:key="id"
+        data-action-id="{{item.id}}"
+        bindtap="chooseAction"
+      >
+        <view class="action-swatch" style="background:{{item.color}};"></view>
+        <text>{{item.label}}</text>
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{answered}}" class="result-card {{result.tone}}">
+    <view class="result-heading">
+      <view class="result-symbol">
+        {{result.resultType === 'correct' ? '✓' : (result.resultType === 'acceptable' ? '≈' : '×')}}
+      </view>
+      <view>
+        <view class="result-title">{{result.title}}</view>
+        <view class="result-copy">{{result.copy}}</view>
+      </view>
+    </view>
+
+    <view class="result-frequency">
+      <view class="result-section-title">完整行动频率</view>
+      <view class="result-frequency-row" wx:for="{{result.frequencyRows}}" wx:key="id">
+        <view class="result-frequency-label">
+          <view class="result-dot" style="background:{{item.color}};"></view>
+          <text>{{item.label}}</text>
+        </view>
+        <view class="result-bar-track">
+          <view class="result-bar-fill" style="{{item.barStyle}}"></view>
+        </view>
+        <text class="result-value">{{item.frequency}}%</text>
+      </view>
+    </view>
+
+    <view class="result-principle">
+      <view class="result-section-title">策略原理</view>
+      <view>{{result.principle}}</view>
+    </view>
+
+    <view class="result-actions">
+      <button class="secondary-button" bindtap="openMatrix">查看详情</button>
+      <button class="primary-button" bindtap="nextQuestion">下一题</button>
+    </view>
+  </view>
+
+  <view class="trainer-stats">
+    <view class="stat-cell">
+      <text class="stat-value">{{stats.total}}</text>
+      <text class="stat-label">累计训练</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-cell">
+      <text class="stat-value">{{stats.score}}</text>
+      <text class="stat-label">综合得分</text>
+    </view>
+    <view class="stat-divider"></view>
+    <button class="stat-cell" bindtap="openMistakes">
+      <text class="stat-value danger-value">{{stats.mistakeCount}}</text>
+      <text class="stat-label">错题待复习</text>
+    </button>
+  </view>
+
+  <view class="trainer-note">评分规则：最高频行动记为正确；非零低频行动记为可接受；0% 行动记为错误。</view>
+</view>

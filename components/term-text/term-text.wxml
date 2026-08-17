@@ -1,0 +1,1 @@
+<text class="term-text-root term-class"><block wx:for="{{segments}}" wx:key="key"><text wx:if="{{item.isTerm}}" class="term-highlight" data-term-id="{{item.termId}}" catchtap="showTerm">{{item.text}}</text><text wx:else>{{item.text}}</text></block></text>
